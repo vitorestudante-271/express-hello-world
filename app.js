@@ -56,6 +56,29 @@ app.get('/bug', (req, res) => {
     res.send(usuario.nome)
 })
 
+// Desafio 6 - consome a PokeAPI (API pública e gratuita) e devolve os dados
+// exemplo: /pokeapi/pikachu
+app.get('/pokeapi/:nome', async (req, res) => {
+    const nome = req.params.nome.toLowerCase()
+    try {
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(nome)}`)
+        if (!resposta.ok) {
+            return res.status(404).json({ erro: `Pokémon "${nome}" não encontrado` })
+        }
+        const dados = await resposta.json()
+        res.json({
+            id: dados.id,
+            nome: dados.name,
+            tipos: dados.types.map(t => t.type.name),
+            altura: dados.height / 10 + ' m',
+            peso: dados.weight / 10 + ' kg',
+            imagem: dados.sprites.front_default
+        })
+    } catch (erro) {
+        res.status(502).json({ erro: 'Falha ao consultar a PokeAPI' })
+    }
+})
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 

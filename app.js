@@ -49,6 +49,13 @@ app.post('/series', (req, res) => {
     res.json(series)
 })
 
+// Desafio 5 - endpoint que gera um erro de propósito (simula bug em produção)
+app.get('/bug', (req, res) => {
+    const usuario = undefined
+    // acessar propriedade de undefined lança um TypeError -> o Express responde 500
+    res.send(usuario.nome)
+})
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 

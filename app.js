@@ -12,6 +12,11 @@ app.get('/req', (req, res) => {
     res.send('Yo!')
 })
 
+// Desafio 1 - retorna meu nome completo
+app.get('/meunome', (req, res) => {
+    res.send('Meu nome é Vitor Hugo Bernal Rodrigues')
+})
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 

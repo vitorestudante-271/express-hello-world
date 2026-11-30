@@ -22,6 +22,23 @@ app.get('/tico', (req, res) => {
     res.send('teco')
 })
 
+// Desafio 3 - os 10 primeiros pokemons do Ash, na ordem em que entraram no time
+app.get('/pokemons', (req, res) => {
+    const pokemons = [
+        { ordem: 1, nome: 'Pikachu', episodio: 'EP001' },
+        { ordem: 2, nome: 'Caterpie', episodio: 'EP003' },
+        { ordem: 3, nome: 'Pidgeotto', episodio: 'EP003' },
+        { ordem: 4, nome: 'Bulbasaur', episodio: 'EP010' },
+        { ordem: 5, nome: 'Charmander', episodio: 'EP011' },
+        { ordem: 6, nome: 'Squirtle', episodio: 'EP012' },
+        { ordem: 7, nome: 'Krabby', episodio: 'EP013' },
+        { ordem: 8, nome: 'Primeape', episodio: 'EP025' },
+        { ordem: 9, nome: 'Muk', episodio: 'EP030' },
+        { ordem: 10, nome: 'Tauros', episodio: 'EP035' }
+    ]
+    res.json(pokemons)
+})
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 

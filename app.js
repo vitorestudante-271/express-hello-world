@@ -39,6 +39,16 @@ app.get('/pokemons', (req, res) => {
     res.json(pokemons)
 })
 
+// Desafio 4 - os 3 seriados que eu mais gostei de assistir (POST)
+app.post('/series', (req, res) => {
+    const series = [
+        { posicao: 1, nome: 'Breaking Bad' },
+        { posicao: 2, nome: 'Stranger Things' },
+        { posicao: 3, nome: 'Dark' }
+    ]
+    res.json(series)
+})
+
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 
